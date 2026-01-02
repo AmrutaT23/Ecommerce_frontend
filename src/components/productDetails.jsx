@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import {BASE_URL} from '../config'
 import { FaStar } from 'react-icons/fa';
 import { useParams, Link } from 'react-router-dom';
 import { useEcommerce } from '../contexts/EcommerceContext';
@@ -21,7 +22,7 @@ const ProductDetails = () => {
 
         // Prepend full URL if images are stored locally
         const fullUrls = images.map(img => 
-          img.startsWith('http') ? img : `http://localhost:5000${img}`
+          img.startsWith('http') ? img : `${BASE_URL}${img}`
         );
 
         setProductImages(fullUrls);

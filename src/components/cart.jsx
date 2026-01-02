@@ -2,6 +2,7 @@ import React from "react";
 import { X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useEcommerce } from "../contexts/EcommerceContext";
+import { BASE_URL } from './../config';
 
 const Cart = () => {
   const { removeFromCart, updateQuantity, cartItems, searchTerm } =
@@ -64,7 +65,7 @@ const Cart = () => {
               >
                 <div className="col-span-2 flex gap-6 items-center">
                   <img
-                    src={`http://localhost:5000${item.image}`}
+                    src={`${BASE_URL}${item.image}`}
                     alt={item.name}
                     className="w-24 h-24 object-cover rounded-lg"
                   />

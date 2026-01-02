@@ -1,5 +1,6 @@
 
 import { useAdminEcommerce } from "../contexts/AdminContext";
+import { BASE_URL } from "../config";
 import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
@@ -27,7 +28,7 @@ export default function AddProduct() {
 
   useEffect(() => {
   if (isEditMode) {
-    fetch(`http://localhost:5000/admin/products/${id}`, {
+    fetch(`${BASE_URL}/admin/products/${id}`, {
       credentials: "include",
     })
       .then(res => res.json())

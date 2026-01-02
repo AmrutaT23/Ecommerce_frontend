@@ -1,4 +1,5 @@
 import React, { useContext, createContext, useState, useEffect } from "react";
+import { BASE_URL } from "../config";
 import toast from "react-hot-toast";
 import { EyeOff, Eye } from 'lucide-react';
 
@@ -28,7 +29,7 @@ export function EcommerceProvider({ children }) {
 
   // 1️⃣ Auth check
   useEffect(() => {
-    fetch("http://localhost:5000/log-auth", { credentials: "include" })
+    fetch(`${BASE_URL}/log-auth`, { credentials: "include" })
       .then(res => res.json())
       .then(data => {
         const loggedIn = !!data.loggedIn;
@@ -40,7 +41,7 @@ export function EcommerceProvider({ children }) {
 
   // 2️⃣ Fetch products
   useEffect(() => {
-    fetch("http://localhost:5000/products", { credentials: "include" })
+    fetch(`${BASE_URL}/products`, { credentials: "include" })
       .then(res => res.json())
       .then(data => {
         // Now map images: main image + sub images
@@ -62,7 +63,7 @@ export function EcommerceProvider({ children }) {
 
   const fetchCartItems = async () => {
     try {
-      const response = await fetch("http://localhost:5000/cart", { credentials: "include" });
+      const response = await fetch(`${BASE_URL}/cart`, { credentials: "include" });
       if (response.status === 401) {
         setCartItems([]);
         setCartCount(0);
@@ -90,7 +91,7 @@ export function EcommerceProvider({ children }) {
 
   const fetchProfile = async () => {
     try {
-      const res = await fetch("http://localhost:5000/profile", { credentials: "include" });
+      const res = await fetch(`${BASE_URL}/profile`, { credentials: "include" });
       if (!res.ok) return;
       const data = await res.json();
       setProfile(data);
@@ -101,7 +102,7 @@ export function EcommerceProvider({ children }) {
 
   const addToCart = async (productId) => {
     try {
-      const response = await fetch("http://localhost:5000/cart", {
+      const response = await fetch(`${BASE_URL}/cart`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -122,7 +123,7 @@ export function EcommerceProvider({ children }) {
 
   const removeFromCart = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/cart/${id}`, { method: "DELETE", credentials: "include" });
+      const res = await fetch(`${BASE_URL}/cart/${id}`, { method: "DELETE", credentials: "include" });
       const data = await res.json();
       if (!res.ok) {
         toast.error(data.message);
@@ -150,7 +151,7 @@ export function EcommerceProvider({ children }) {
     });
 
     try {
-      const res = await fetch("http://localhost:5000/cart", {
+      const res = await fetch(`${BASE_URL}/cart`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
@@ -176,7 +177,7 @@ export function EcommerceProvider({ children }) {
   // 🔹 New: Fetch all images for a product
   const getProductImagesById = async (productId) => {
     try {
-      const res = await fetch(`http://localhost:5000/product-images/${productId}`);
+      const res = await fetch(`${BASE_URL}/product-images/${productId}`);
       if (!res.ok) return [];
       const images = await res.json();
       return images.map(img => img.image_url); // array of image URLs
@@ -191,7 +192,7 @@ export function EcommerceProvider({ children }) {
   const handleSort = (value) => {
     setSortOption(value);
     if (value === "feature") {
-      fetch("http://localhost:5000/products")
+      fetch(`${BASE_URL}/products`)
         .then(res => res.json())
         .then(data => setProducts(data));
       return;
@@ -218,7 +219,7 @@ export function EcommerceProvider({ children }) {
     if (!getEmail || !getPassword || !confirm) { toast.error("All fields required"); return; }
     if (getPassword !== confirm) { toast.error("Passwords do not match"); return; }
     try {
-      const res = await fetch("http://localhost:5000/signup", {
+      const res = await fetch(`${BASE_URL}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: getEmail, password: getPassword })
@@ -232,7 +233,7 @@ export function EcommerceProvider({ children }) {
   const handleLogin = async () => {
     if (!getEmail || !getPassword) { toast.error("Email and password required"); return null; }
     try {
-      const res = await fetch("http://localhost:5000/login", {
+      const res = await fetch(`${BASE_URL}/login`, {
         method: "POST",
         credentials: "include",
         headers: { "Content-Type": "application/json" },
@@ -248,7 +249,7 @@ export function EcommerceProvider({ children }) {
   const logout = async () => {
     try {
       setLogoutLoading(true);
-      const res = await fetch("http://localhost:5000/logout", { method: "POST", credentials: "include" });
+      const res = await fetch(`${BASE_URL}/logout`, { method: "POST", credentials: "include" });
       const data = await res.json();
       if (!res.ok) { toast.error(data.message); return; }
       toast.success("Logged out successfully");

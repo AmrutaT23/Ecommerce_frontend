@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
+import {BASE_URL}from '../config'
 import { toast } from "react-hot-toast";
 
 const AdminContext = createContext(null);
@@ -28,21 +29,21 @@ export function AdminContextProvider({ children }) {
 
   // Fetch categories, products, users
   useEffect(() => {
-  fetch("http://localhost:5000/admin/categories", {
+  fetch(`${BASE_URL}/admin/categories`, {
     credentials: "include",
   })
     .then(res => res.json())
     .then(data => setCategory(data))
     .catch(() => toast.error("Failed to fetch categories"));
 
-  fetch("http://localhost:5000/admin/products", {
+  fetch(`${BASE_URL}/admin/products`, {
     credentials: "include",
   })
     .then(res => res.json())
     .then(data => setAllProducts(data))
     .catch(() => toast.error("Failed to fetch products"));
 
-  fetch("http://localhost:5000/admin/users", {
+  fetch(`${BASE_URL}/admin/users`, {
     credentials: "include",
   })
     .then(res => res.json())
@@ -101,7 +102,7 @@ export function AdminContextProvider({ children }) {
         formData.append("imageUrls", JSON.stringify(imageUrls));
       }
 
-      const res = await fetch("http://localhost:5000/admin/add-product", {
+      const res = await fetch(`${BASE_URL}/admin/add-product`, {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -136,7 +137,7 @@ export function AdminContextProvider({ children }) {
 
   const deleteProduct = async (productId) => {
     try {
-      const res = await fetch(`http://localhost:5000/admin/products/${productId}`, {
+      const res = await fetch(`${BASE_URL}/admin/products/${productId}`, {
         method: "DELETE",
         credentials: "include",
       });
@@ -174,7 +175,7 @@ export function AdminContextProvider({ children }) {
 
 
 
-      const res = await fetch(`http://localhost:5000/admin/products/${productId}`, {
+      const res = await fetch(`${BASE_URL}/admin/products/${productId}`, {
         method: "PUT",
         credentials: "include",
         body: formData,

@@ -1,6 +1,7 @@
 import React, { useEffect,useParams } from "react";
 import { useAdminEcommerce } from "../contexts/AdminContext";
 import { useNavigate } from "react-router-dom";
+import { BASE_URL } from "../config";
 
 const AllProducts = () => {
   const { allProducts,deleteProduct, } = useAdminEcommerce();
@@ -39,7 +40,7 @@ const AllProducts = () => {
                     product.product_image
                       ? product.product_image.startsWith("http")
                         ? product.product_image
-                        : `http://localhost:5000${product.product_image}`
+                        : `${BASE_URL}${product.product_image}`
                       : "https://i.pinimg.com/736x/d2/9e/52/d29e52c8cfec7320b1fe09c8421c4156.jpg"
                   }
                   alt={product.product_name}

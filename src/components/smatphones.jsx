@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import {BASE_URL} from '../config'
 import { ShoppingCart } from "lucide-react";
 import { FaStar } from "react-icons/fa";
 import { Link } from "react-router-dom";
@@ -163,7 +164,7 @@ const Smartphones = ({ selectedCategory }) => {
                     x.image
                       ? x.image.startsWith("http")
                         ? x.image
-                        : `http://localhost:5000${x.image}`
+                        : `${BASE_URL}${x.image}`
                       : "https://i.pinimg.com/736x/d2/9e/52/d29e52c8cfec7320b1fe09c8421c4156.jpg"
                   }
                   alt={x.name || 'Product image'}

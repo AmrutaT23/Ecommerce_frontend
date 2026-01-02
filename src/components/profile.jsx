@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import {BASE_URL} from '../config'
 import { Camera, Upload } from 'lucide-react';
 import { useEcommerce } from '../contexts/EcommerceContext';
 import toast from 'react-hot-toast';
@@ -18,7 +19,7 @@ const Profile = () => {
     formData.append("image", file);
 
     try {
-      const res = await fetch("http://localhost:5000/profile/upload", {
+      const res = await fetch(`${BASE_URL}/upload`, {
         method: "POST",
         credentials: "include",
         body: formData,
@@ -34,7 +35,7 @@ const Profile = () => {
   };
 
   const submit = () => {
-    fetch("http://localhost:5000/profile", {
+    fetch(`${BASE_URL}/profile`, {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
